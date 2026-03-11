@@ -1,0 +1,14 @@
+# Core - use langchain-core 1.x
+langchain-core>=1.0.0,<2.0.0
+langchain>=0.3.0
+
+# A2A
+a2a-sdk[http-server]>=0.3.0
+uvicorn>=0.34.0
+
+# Agents
+langchain-aws>=0.2.0
+pydantic>=2.11.0
+
+# Server
+fastapi>=0.115.0

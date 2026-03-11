@@ -1,0 +1,19 @@
+[Unit]
+Description=Orchestrator Agent (FastAPI A2A)
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/orchestrator
+Environment="PATH=/opt/orchestrator/.venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/orchestrator/.venv/bin/python -m orchestrator_agent
+Restart=always
+RestartSec=5
+
+# On Ubuntu AMI: User=ubuntu, Group=ubuntu
+
+[Install]
+WantedBy=multi-user.target

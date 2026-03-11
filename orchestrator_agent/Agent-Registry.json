@@ -1,0 +1,436 @@
+{
+    "agents": [
+        {
+            "spec_id": "jira-api-poet0903_v1.1.0",
+            "name": "user_management_agent",
+            "title": "User Management Agent",
+            "description": "Comprehensive user management agent that handles user account operations, profile management, and user discovery. This agent provides complete user lifecycle capabilities including retrieving current user context, searching and discovering users across the system, and accessing detailed user profile information. It enables administrators and applications to manage user accounts effectively, support user onboarding workflows, and maintain user directory operations with full visibility into user profiles and account details.",
+            "agent_type": "simple",
+            "card": {
+                "protocolVersion": "0.2.9",
+                "name": "User Management Agent",
+                "description": "Comprehensive user management agent that handles user account operations, profile management, and user discovery. This agent provides complete user lifecycle capabilities including retrieving current user context, searching and discovering users across the system, and accessing detailed user profile information. It enables administrators and applications to manage user accounts effectively, support user onboarding workflows, and maintain user directory operations with full visibility into user profiles and account details.",
+                "url": "https://poet.qa-lumen.xeninc.us/a2a/jira-api-poet0903_v1.1.0/user_management_agent/",
+                "version": "0.1",
+                "capabilities": {
+                    "streaming": false
+                },
+                "securitySchemes": {
+                    "basicAuth": {
+                        "type": "http",
+                        "scheme": "basic"
+                    }
+                },
+                "security": [],
+                "defaultInputModes": [
+                    "text/plain"
+                ],
+                "defaultOutputModes": [
+                    "text/plain"
+                ],
+                "skills": [
+                    {
+                        "id": "manage_user_identity_and_context",
+                        "name": "Manage User Identity and Context",
+                        "description": "Handle user identity operations including retrieving current user context and accessing detailed user profile information. This skill enables applications to understand user context, validate user identity, and access comprehensive user profile data for personalization and authorization workflows.",
+                        "tags": [
+                            "identity-management",
+                            "user-administration",
+                            "profile-management",
+                            "authentication-context",
+                            "personalization",
+                            "get-user"
+                        ],
+                        "examples": [
+                            "Retrieve current user profile information for dashboard personalization and role-based access control",
+                            "Access detailed user account information for compliance auditing and user verification processes"
+                        ],
+                        "inputModes": [
+                            "text/plain"
+                        ],
+                        "outputModes": [
+                            "text/plain"
+                        ]
+                    },
+                    {
+                        "id": "discover_and_search_users",
+                        "name": "Discover and Search Users",
+                        "description": "Comprehensive user discovery and search capabilities for finding users across the system. This skill enables user directory operations, team member discovery, and user lookup functionality for collaboration and administrative purposes.",
+                        "tags": [
+                            "user-discovery",
+                            "directory-services",
+                            "search-functionality",
+                            "team-collaboration",
+                            "system-administration",
+                            "user-lookup"
+                        ],
+                        "examples": [
+                            "Search for team members by name or department for project assignment and collaboration setup",
+                            "Discover users with specific roles or permissions for administrative and compliance reporting"
+                        ],
+                        "inputModes": [
+                            "text/plain"
+                        ],
+                        "outputModes": [
+                            "text/plain"
+                        ]
+                    }
+                ]
+            },
+            "tools": [
+                {
+                    "path": "/rest/api/3/myself",
+                    "title": "Get Current User",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Retrieves the authenticated user's own profile information and account details, useful for displaying current user context and personal settings",
+                    "input_schema": [],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                },
+                {
+                    "path": "/rest/api/3/users/search",
+                    "title": "Search Users",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Searches and retrieves all users with optional filtering and query parameters, enabling user discovery and directory browsing functionality",
+                    "input_schema": [
+                        {
+                            "name": "maxResults",
+                            "title": "maxResults",
+                            "description": "",
+                            "required": false,
+                            "default": null,
+                            "schema_data": {
+                                "type": "integer",
+                                "default": 50
+                            },
+                            "in_location": "query"
+                        }
+                    ],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                },
+                {
+                    "path": "/rest/api/3/user",
+                    "title": "Get User Details",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Retrieves detailed information for a specific user by user identifier, providing comprehensive profile data and account information",
+                    "input_schema": [
+                        {
+                            "name": "accountId",
+                            "title": "accountId",
+                            "description": "",
+                            "required": true,
+                            "default": null,
+                            "schema_data": {
+                                "type": "string"
+                            },
+                            "in_location": "query"
+                        }
+                    ],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                }
+            ]
+        },
+        {
+            "spec_id": "jira-api-poet0903_v1.1.0",
+            "name": "project_management_agent",
+            "title": "Project Management Agent",
+            "description": "Comprehensive project management capabilities including project discovery, information retrieval, and project portfolio oversight. This agent enables users to explore available projects, access detailed project information, and manage project-related operations across the organization. It provides essential functionality for project administrators, team members, and stakeholders who need to interact with project data and maintain project visibility.",
+            "agent_type": "simple",
+            "card": {
+                "protocolVersion": "0.2.9",
+                "name": "Project Management Agent",
+                "description": "Comprehensive project management capabilities including project discovery, information retrieval, and project portfolio oversight. This agent enables users to explore available projects, access detailed project information, and manage project-related operations across the organization. It provides essential functionality for project administrators, team members, and stakeholders who need to interact with project data and maintain project visibility.",
+                "url": "https://poet.qa-lumen.xeninc.us/a2a/jira-api-poet0903_v1.1.0/project_management_agent/",
+                "version": "0.1",
+                "capabilities": {
+                    "streaming": false
+                },
+                "securitySchemes": {
+                    "basicAuth": {
+                        "type": "http",
+                        "scheme": "basic"
+                    }
+                },
+                "security": [],
+                "defaultInputModes": [
+                    "text/plain"
+                ],
+                "defaultOutputModes": [
+                    "text/plain"
+                ],
+                "skills": [
+                    {
+                        "id": "manage_project_portfolio",
+                        "name": "Manage Project Portfolio",
+                        "description": "Complete project portfolio management including project discovery, detailed information retrieval, and comprehensive project oversight. This capability enables users to explore available projects, access specific project details, and maintain visibility across the entire project landscape for effective project administration and stakeholder communication.",
+                        "tags": [
+                            "project-management",
+                            "portfolio-administration",
+                            "project-discovery",
+                            "information-retrieval",
+                            "organizational-oversight",
+                            "stakeholder-visibility",
+                            "get-project"
+                        ],
+                        "examples": [
+                            "Discover all available projects in the organization and retrieve detailed information for project planning",
+                            "Generate comprehensive project portfolio overview for executive reporting and resource allocation",
+                            "Access specific project details for team onboarding and project handover processes"
+                        ],
+                        "inputModes": [
+                            "text/plain"
+                        ],
+                        "outputModes": [
+                            "text/plain"
+                        ]
+                    }
+                ]
+            },
+            "tools": [
+                {
+                    "path": "/rest/api/3/project/search",
+                    "title": "Get All Projects",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Retrieves all available projects in the system, providing a comprehensive list for project discovery and selection purposes",
+                    "input_schema": [],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                },
+                {
+                    "path": "/rest/api/3/project/{projectIdOrKey}",
+                    "title": "Get Project Details",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Retrieves detailed information for a specific project by project ID or key, including configuration, settings, and metadata",
+                    "input_schema": [
+                        {
+                            "name": "projectIdOrKey",
+                            "title": "projectIdOrKey",
+                            "description": "",
+                            "required": true,
+                            "default": null,
+                            "schema_data": {
+                                "type": "string"
+                            },
+                            "in_location": "path"
+                        }
+                    ],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                }
+            ]
+        },
+        {
+            "spec_id": "jira-api-poet0903_v1.1.0",
+            "name": "issue_management_agent",
+            "title": "Issue Management Agent",
+            "description": "Comprehensive issue lifecycle management agent that handles the complete workflow of issue tracking and resolution. This agent provides capabilities for retrieving and analyzing issues across projects, accessing detailed issue information including metadata and status, and managing issue communications through comment retrieval and analysis. Users can efficiently track issue progress, investigate problem details, and maintain visibility into team discussions and resolution activities.",
+            "agent_type": "simple",
+            "card": {
+                "protocolVersion": "0.2.9",
+                "name": "Issue Management Agent",
+                "description": "Comprehensive issue lifecycle management agent that handles the complete workflow of issue tracking and resolution. This agent provides capabilities for retrieving and analyzing issues across projects, accessing detailed issue information including metadata and status, and managing issue communications through comment retrieval and analysis. Users can efficiently track issue progress, investigate problem details, and maintain visibility into team discussions and resolution activities.",
+                "url": "https://poet.qa-lumen.xeninc.us/a2a/jira-api-poet0903_v1.1.0/issue_management_agent/",
+                "version": "0.1",
+                "capabilities": {
+                    "streaming": false
+                },
+                "securitySchemes": {
+                    "basicAuth": {
+                        "type": "http",
+                        "scheme": "basic"
+                    }
+                },
+                "security": [],
+                "defaultInputModes": [
+                    "text/plain"
+                ],
+                "defaultOutputModes": [
+                    "text/plain"
+                ],
+                "skills": [
+                    {
+                        "id": "track_issue_progress_analytics",
+                        "name": "Track Issue Progress and Analytics",
+                        "description": "Comprehensive issue tracking and analysis capabilities that provide visibility into project health, team performance, and issue resolution patterns. This skill enables users to monitor issue backlogs, analyze trends, and generate insights for project management and strategic planning.",
+                        "tags": [
+                            "issue-tracking",
+                            "project-management",
+                            "analytics",
+                            "performance-monitoring",
+                            "decision-support",
+                            "workflow-optimization",
+                            "business-intelligence",
+                            "strategic-planning"
+                        ],
+                        "examples": [
+                            "Generate weekly project status reports showing all open issues by priority and assignee",
+                            "Analyze issue backlog trends to identify bottlenecks in the development workflow",
+                            "Create executive dashboard showing issue resolution metrics across multiple projects"
+                        ],
+                        "inputModes": [
+                            "text/plain"
+                        ],
+                        "outputModes": [
+                            "text/plain"
+                        ]
+                    },
+                    {
+                        "id": "investigate_issue_details_context",
+                        "name": "Investigate Issue Details and Context",
+                        "description": "Deep-dive issue investigation capabilities that provide comprehensive access to issue metadata, status information, and contextual details. This skill enables thorough problem analysis, root cause investigation, and detailed issue documentation for resolution planning.",
+                        "tags": [
+                            "troubleshooting",
+                            "problem-analysis",
+                            "issue-investigation",
+                            "root-cause-analysis",
+                            "technical-support",
+                            "quality-assurance",
+                            "compliance",
+                            "documentation"
+                        ],
+                        "examples": [
+                            "Investigate critical production issue including all technical details and team discussions for incident response",
+                            "Analyze customer-reported bug with complete context and comment history for resolution planning",
+                            "Review issue escalation path and stakeholder communications for compliance audit"
+                        ],
+                        "inputModes": [
+                            "text/plain"
+                        ],
+                        "outputModes": [
+                            "text/plain"
+                        ]
+                    }
+                ]
+            },
+            "tools": [
+                {
+                    "path": "/rest/api/3/issues",
+                    "title": "Get All Issues",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Retrieves all issues from the system with optional filtering and pagination, useful for displaying issue lists, dashboards, or generating reports across projects",
+                    "input_schema": [
+                        {
+                            "name": "startAt",
+                            "title": "startAt",
+                            "description": "",
+                            "required": false,
+                            "default": null,
+                            "schema_data": {
+                                "type": "integer",
+                                "default": 0
+                            },
+                            "in_location": "query"
+                        },
+                        {
+                            "name": "maxResults",
+                            "title": "maxResults",
+                            "description": "",
+                            "required": false,
+                            "default": null,
+                            "schema_data": {
+                                "type": "integer",
+                                "default": 50
+                            },
+                            "in_location": "query"
+                        }
+                    ],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                },
+                {
+                    "path": "/rest/api/3/issue/{issueIdOrKey}",
+                    "title": "Get Issue Details",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Retrieves detailed information for a specific issue by issue ID or key, including status, assignee, description, and all associated metadata",
+                    "input_schema": [
+                        {
+                            "name": "issueIdOrKey",
+                            "title": "issueIdOrKey",
+                            "description": "",
+                            "required": true,
+                            "default": null,
+                            "schema_data": {
+                                "type": "string"
+                            },
+                            "in_location": "path"
+                        }
+                    ],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                },
+                {
+                    "path": "/rest/api/3/issue/{issueIdOrKey}/comment",
+                    "title": "Get Issue Comments",
+                    "method": "GET",
+                    "security": [
+                        {
+                            "basicAuth": []
+                        }
+                    ],
+                    "description": "Retrieves all comments for a specific issue by issue ID or key, providing the complete discussion history and collaboration details for the issue",
+                    "input_schema": [
+                        {
+                            "name": "issueIdOrKey",
+                            "title": "issueIdOrKey",
+                            "description": "",
+                            "required": true,
+                            "default": null,
+                            "schema_data": {
+                                "type": "string"
+                            },
+                            "in_location": "path"
+                        }
+                    ],
+                    "output_schema": null,
+                    "tool_type": "http",
+                    "id": null
+                }
+            ]
+        }
+    ],
+    "totalCount": 3
+}
